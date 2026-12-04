@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>君子有九思 | 东奔西顾 · 东方生活品牌官网</title>
+<meta name="description" content="君子有九思，东奔西顾以九思为念，做可日常使用的东方生活器物与阅读文创，在奔波与回望之间安放一件静物。">
+<meta name="theme-color" content="#1f3b4d">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#1f3b4d;
+  --ink-2:#2f5064;
+  --accent:#b4562f;
+  --accent-soft:#e8d3c6;
+  --jade:#5b7f6e;
+  --paper:#f4f1ec;
+  --paper-2:#eae5dd;
+  --line:#d6cfc4;
+  --text:#26313a;
+  --muted:#5d6b76;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(31,59,77,.10);
+  --shadow-hover:0 18px 44px rgba(31,59,77,.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"Noto Serif SC","Songti SC","Source Han Serif SC",Georgia,"Microsoft YaHei",serif;
+  background:var(--paper);
+  color:var(--text);
+  line-height:1.85;
+  font-size:clamp(15px,1.6vw,17px);
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--ink-2);text-decoration:none;}
+a:hover,a:focus-visible{color:var(--accent);}
+button{font-family:inherit;cursor:pointer;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px;}
+.container{width:min(1140px,92vw);margin:0 auto;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,241,236,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;}
+.brand{display:flex;align-items:center;gap:.7rem;font-size:1.15rem;font-weight:700;letter-spacing:.08em;color:var(--ink);}
+.brand-mark{
+  width:38px;height:38px;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,#7fa290,var(--jade) 60%,#3f5c4e);
+  color:#fff;display:grid;place-items:center;font-size:.95rem;letter-spacing:0;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);
+}
+.brand small{display:block;font-size:.62rem;letter-spacing:.22em;color:var(--muted);font-weight:400;}
+.nav-links{display:flex;align-items:center;gap:.2rem;list-style:none;margin:0;padding:0;}
+.nav-links a{padding:.5rem .8rem;border-radius:999px;font-size:.92rem;transition:background .25s,color .25s;}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--accent-soft);color:var(--ink);}
+.nav-toggle{
+  display:none;background:var(--ink);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:.9rem;
+}
+.nav-toggle:hover{background:var(--accent);}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  color:#f6f1e8;
+  background:
+    linear-gradient(115deg,rgba(23,44,58,.92),rgba(31,59,77,.72) 55%,rgba(91,127,110,.55)),
+    url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+}
+.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;padding:5rem 0 4.4rem;}
+.hero h1{
+  font-size:clamp(2rem,4.6vw,3.3rem);
+  line-height:1.28;margin:.2rem 0 1rem;letter-spacing:.06em;font-weight:800;
+}
+.hero .kicker{
+  display:inline-block;font-size:.78rem;letter-spacing:.32em;
+  border:1px solid rgba(246,241,232,.45);border-radius:999px;padding:.3rem .9rem;
+  color:#f0e2d4;
+}
+.hero p{max-width:36em;color:#e6ded2;margin:0 0 1.6rem;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.7rem 1.4rem;border-radius:999px;border:1px solid transparent;
+  font-size:.95rem;transition:transform .2s,box-shadow .25s,background .25s,color .25s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(180,86,47,.34);}
+.btn-primary:hover,.btn-primary:focus-visible{background:#9c4626;color:#fff;transform:translateY(-2px);}
+.btn-ghost{border-color:rgba(246,241,232,.6);color:#f6f1e8;}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:rgba(246,241,232,.14);color:#fff;transform:translateY(-2px);}
+.hero-figure{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.32);}
+.hero-figure img{aspect-ratio:4/5;object-fit:cover;transition:transform .8s;}
+.hero-figure:hover img{transform:scale(1.04);}
+.hero-caption{
+  position:absolute;left:0;right:0;bottom:0;padding:1.4rem 1.2rem .9rem;
+  background:linear-gradient(to top,rgba(17,33,44,.88),transparent);
+  font-size:.82rem;color:#efe6da;letter-spacing:.05em;
+}
+
+/* stats strip */
+.stats{border-bottom:1px solid var(--line);background:var(--paper-2);}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.5rem 0;text-align:center;}
+.stat b{display:block;font-size:clamp(1.3rem,2.6vw,1.9rem);color:var(--ink);letter-spacing:.02em;}
+.stat span{font-size:.8rem;color:var(--muted);letter-spacing:.14em;}
+
+/* section base */
+section{padding:4.2rem 0;}
+.section-head{max-width:46rem;margin-bottom:2.2rem;}
+.section-head .tag{
+  display:inline-block;font-size:.72rem;letter-spacing:.3em;color:var(--accent);
+  border-left:3px solid var(--accent);padding-left:.7rem;margin-bottom:.6rem;
+}
+h2{font-size:clamp(1.4rem,3vw,2rem);margin:.2rem 0 .7rem;color:var(--ink);letter-spacing:.04em;line-height:1.4;}
+h3{font-size:1.08rem;margin:0 0 .5rem;color:var(--ink-2);letter-spacing:.03em;}
+.lead{color:var(--muted);margin:0;}
+.bg-alt{background:linear-gradient(180deg,#f7f4ef,#eee8de);}
+
+/* nine thoughts grid */
+.nine-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+.thought{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.3rem;transition:transform .3s,box-shadow .3s,border-color .3s;
+  position:relative;overflow:hidden;
+}
+.thought::after{
+  content:attr(data-num);position:absolute;right:.7rem;top:.3rem;
+  font-size:2.6rem;color:rgba(31,59,77,.07);font-weight:800;line-height:1;
+}
+.thought:hover,.thought:focus-within{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:var(--jade);}
+.thought p{margin:0;font-size:.93rem;color:var(--muted);}
+
+/* filter + cards */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem 1rem;border-radius:999px;font-size:.85rem;transition:all .22s;
+}
+.chip:hover{border-color:var(--jade);color:var(--jade);}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff;}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .3s,box-shadow .3s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);}
+.card-img{overflow:hidden;background:var(--paper-2);}
+.card-img img{aspect-ratio:16/11;object-fit:cover;width:100%;transition:transform .7s;}
+.card:hover .card-img img{transform:scale(1.06);}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.45rem;flex:1;}
+.card-tag{font-size:.72rem;letter-spacing:.2em;color:var(--jade);}
+.card-body p{margin:0;font-size:.9rem;color:var(--muted);flex:1;}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:.6rem;}
+.like-btn{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  border-radius:999px;padding:.3rem .8rem;font-size:.82rem;transition:all .22s;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent);}
+.like-btn.liked{background:var(--accent);border-color:var(--accent);color:#fff;}
+.fav-btn{
+  border:none;background:none;font-size:1.15rem;line-height:1;color:#c3bbae;
+  padding:.2rem .3rem;transition:transform .2s,color .2s;
+}
+.fav-btn:hover{transform:scale(1.18);}
+.fav-btn.on{color:var(--accent);}
+
+/* story split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;}
+.split-figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.split-figure img{aspect-ratio:5/4;object-fit:cover;}
+.split h2{margin-top:0;}
+.split p{color:var(--muted);}
+.quote{
+  border-left:3px solid var(--accent);padding:.4rem 0 .4rem 1rem;
+  color:var(--ink-2);font-size:1.02rem;margin:1.2rem 0 0;
+}
+.mini-list{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.55rem;}
+.mini-list li{position:relative;padding-left:1.3rem;color:var(--muted);font-size:.94rem;}
+.mini-list li::before{content:"·";position:absolute;left:.35rem;color:var(--accent);font-weight:800;}
+
+/* news */
+.news-list{display:grid;grid-template-columns:1.3fr 1fr;gap:1.2rem;}
+.news-main{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.news-main img{aspect-ratio:16/9;object-fit:cover;}
+.news-main .body{padding:1.3rem 1.4rem 1.5rem;}
+.news-side{display:grid;gap:1rem;align-content:start;}
+.news-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem 1.15rem;transition:border-color .25s,transform .25s;
+}
+.news-item:hover{border-color:var(--jade);transform:translateX(4px);}
+.news-item time{font-size:.76rem;letter-spacing:.14em;color:var(--accent);}
+.news-item h3{font-size:.98rem;margin:.3rem 0 .25rem;}
+.news-item p{margin:0;font-size:.86rem;color:var(--muted);}
+
+/* faq */
+.faq{display:grid;gap:.8rem;max-width:52rem;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;
+  padding:1rem 1.2rem;font-size:.98rem;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  transition:background .22s;
+}
+.faq-q:hover{background:var(--paper-2);}
+.faq-q .icon{flex:none;transition:transform .3s;color:var(--accent);font-weight:700;}
+.faq-item.open .faq-q .icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .38s ease;}
+.faq-a p{margin:0;padding:0 1.2rem 1.1rem;color:var(--muted);font-size:.92rem;}
+
+/* cta */
+.cta{
+  background:linear-gradient(120deg,var(--ink),#2f5064 60%,var(--jade));
+  color:#f6f1e8;text-align:center;
+}
+.cta h2{color:#fff;}
+.cta p{color:#e2dad0;max-width:38rem;margin:0 auto 1.6rem;}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;}
+
+/* footer */
+.site-footer{background:#172c3a;color:#c9d3d8;padding:3rem 0 1.6rem;font-size:.9rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;}
+.site-footer h3{color:#f1ece4;font-size:.95rem;letter-spacing:.1em;margin-bottom:.7rem;}
+.site-footer a{color:#c9d3d8;}
+.site-footer a:hover{color:#f0c9a8;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;}
+.footer-brand p{color:#9fb0b9;max-width:26rem;}
+.footer-bottom{
+  margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;color:#8fa2ac;font-size:.8rem;
+}
+
+/* toast + top */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:var(--ink);color:#fff;padding:.65rem 1.2rem;border-radius:999px;
+  font-size:.86rem;box-shadow:0 10px 28px rgba(0,0,0,.3);z-index:90;
+  transition:transform .35s cubic-bezier(.2,.8,.3,1);pointer-events:none;
+}
+#toast.show{transform:translate(-50%,0);}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;z-index:80;
+  width:46px;height:46px;border-radius:50%;border:0;
+  background:var(--accent);color:#fff;font-size:1.1rem;
+  box-shadow:0 10px 24px rgba(180,86,47,.4);
+  opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s;
+}
+#toTop.show{opacity:1;visibility:visible;}
+#toTop:hover{transform:translateY(-3px);background:#9c4626;}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:3.6rem 0 3.2rem;}
+  .hero-figure{max-width:520px;}
+  .nine-grid{grid-template-columns:repeat(2,1fr);}
+  .card-grid{grid-template-columns:repeat(2,1fr);}
+  .news-list{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:.6rem;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  .nav-links{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:.2rem;
+    background:var(--paper);border-bottom:1px solid var(--line);
+    padding:.6rem 4vw 1rem;box-shadow:0 16px 30px rgba(31,59,77,.14);
+  }
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:.7rem .8rem;border-radius:8px;}
+  .split{grid-template-columns:1fr;gap:1.6rem;}
+  .split-figure{order:-1;}
+  section{padding:3.2rem 0;}
+  .card-grid{grid-template-columns:1fr;}
+  .nine-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;gap:1.4rem;}
+  .hero-actions .btn{width:100%;justify-content:center;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+  .reveal{opacity:1;transform:none;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-bar">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">九</span>
+      <span>君子有九思<small>DONGBEN XIGU</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">菜单</button>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#nine">九思释义</a></li>
+        <li><a href="#objects">器物系列</a></li>
+        <li><a href="#story">东奔西顾</a></li>
+        <li><a href="#journal">见闻录</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">联系与到访</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div>
+        <span class="kicker">东方生活器物 · 以思入器</span>
+        <h1 id="hero-title">君子有九思 东奔西顾</h1>
+        <p>君子有九思，是古人对自我观照的九种提醒；东奔西顾，是我们做器物时的两种姿态——向东奔走寻料、向西回顾省思。把这份心思落在茶器、纸本与日用杂物上，让日常多一处可以停下来的地方。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#objects">浏览器物系列</a>
+          <a class="btn btn-ghost" href="#story">读东奔西顾的故事</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=900&q=70" alt="君子有九思 东奔西顾品牌的青瓷茶器与木质茶盘静物摆设" loading="eager" width="900" height="1125">
+        <figcaption class="hero-caption">九思 · 听雨系列，青灰釉与旧木的日常组合</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="stats" aria-label="品牌数据">
+    <div class="container stats-grid">
+      <div class="stat"><b>九</b><span>种自我提醒</span></div>
+      <div class="stat"><b>42</b><span>件在售器物</span></div>
+      <div class="stat"><b>7</b><span>年手作工坊</span></div>
+      <div class="stat"><b>3</b><span>座城市线下空间</span></div>
+    </div>
+  </div>
+
+  <section id="nine" class="reveal" aria-labelledby="nine-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">释义</span>
+        <h2 id="nine-title">九思：把古人的自省，变成可触摸的日常</h2>
+        <p class="lead">“君子有九思”出自传统典籍，讲的是视、听、色、貌、言、事、疑、忿、见得九个方面的自持。我们不把它当作书斋里的句子，而是拆成九个小主题，逐一做成器物与纸本，让自省有具体的形状。</p>
+      </div>
+      <div class="nine-grid">
+        <article class="thought" data-num="01" tabindex="0">
+          <h3>视思明</h3>
+          <p>看得清楚，是判断的起点。听雨系列的青灰釉刻意保留釉面细纹，让人在光下多看一会儿。</p>
+        </article>
+        <article class="thought" data-num="02" tabindex="0">
+          <h3>听思聪</h3>
+          <p>听见细小的声音。盖碗的弧度让注水声更清楚，一杯茶从耳朵开始被感知。</p>
+        </article>
+        <article class="thought" data-num="03" tabindex="0">
+          <h3>色思温</h3>
+          <p>神色温和，是最难的修养。器物配色克制，避免喧闹的撞色，留给使用者平缓的情绪。</p>
+        </article>
+        <article class="thought" data-num="04" tabindex="0">
+          <h3>貌思恭</h3>
+          <p>姿态恭敬，从摆放开始。木托、杯垫、布巾三件一组，让桌面有自己的秩序。</p>
+        </article>
+        <article class="thought" data-num="05" tabindex="0">
+          <h3>言思忠</h3>
+          <p>说话诚恳。品牌介绍不夸大工艺，每一件器物都标注原料来源与制作周期。</p>
+        </article>
+        <article class="thought" data-num="06" tabindex="0">
+          <h3>事思敬</h3>
+          <p>做事认真。手作器物允许有细微差别，但每一批都经三道人工筛选后才出库。</p>
+        </article>
+        <article class="thought" data-num="07" tabindex="0">
+          <h3>疑思问</h3>
+          <p>不懂就问。品牌的九思问答区长期开放，关于养护、材质、修复的问题都会逐条回答。</p>
+        </article>
+        <article class="thought" data-num="08" tabindex="0">
+          <h3>忿思难</h3>
+          <p>情绪上头时先停一停。我们在每件器物的说明卡上留一句提醒，劝人慢一点。</p>
+        </article>
+        <article class="thought" data-num="09" tabindex="0">
+          <h3>见得思义</h3>
+          <p>所得是否合宜。品牌每年将部分收益投入传统手作技艺的记录与传习项目。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="objects" class="bg-alt reveal" aria-labelledby="objects-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">器物</span>
+        <h2 id="objects-title">东奔西顾 · 在售器物系列</h2>
+        <p class="lead">九个主题对应九个方向，最终落成四组可用可藏的器物。点击标签筛选，看看哪一组更贴近你此刻的生活节奏。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="器物分类筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="tea">茶器</button>
+        <button class="chip" data-filter="paper">纸本</button>
+        <button class="chip" data-filter="daily">日用</button>
+        <button class="chip" data-filter="gift">礼盒</button>
+      </div>
+      <div class="card-grid" id="objectGrid">
+        <article class="card" data-cat="tea">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=70" alt="君子有九思 东奔西顾青灰釉盖碗茶器" loading="lazy" width="800" height="550"></div>
+          <div class="card-body">
+            <span class="card-tag">茶器 · 听雨</span>
+            <h3>青灰釉盖碗</h3>
+            <p>手工拉坯，釉色随窑温浮动，碗沿做了薄收处理，出汤时手腕不必费力。</p>
+            <div class="card-foot">
+              <button class="like-btn" data-likes="128">赞 128</button>
+              <button class="fav-btn" aria-label="收藏青灰釉盖碗" aria-pressed="false">☆</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="tea">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&fit=crop&w=800&q=70" alt="东奔西顾品牌的手作陶壶与木托组合" loading="lazy" width="800" height="550"></div>
+          <div class="card-body">
+            <span class="card-tag">茶器 · 回望</span>
+            <h3>粗陶侧把壶</h3>
+            <p>侧把角度按常见握姿微调过，注水线更稳；壶身留有指纹般的细痕，随使用慢慢润泽。</p>
+            <div class="card-foot">
+              <button class="like-btn" data-likes="96">赞 96</button>
+              <button class="fav-btn" aria-label="收藏粗陶侧把壶" aria-pressed="false">☆</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="paper">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=70" alt="九思主题的布面线装笔记本与钢笔" loading="lazy" width="800" height="550"></div>
+          <div class="card-body">
+            <span class="card-tag">纸本 · 九思</span>
+            <h3>九思线装手账</h3>
+            <p>内页按九个主题分栏，每栏留一句短问，适合在通勤路上写三五行的自省记录。</p>
+            <div class="card-foot">
+              <button class="like-btn" data-likes="214">赞 214</button>
+              <button class="fav-btn" aria-label="收藏九思线装手账" aria-pressed="false">☆</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="paper">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=70" alt="东奔西顾见闻录书册与书签" loading="lazy" width="800" height="550"></div>
+          <div class="card-body">
+            <span class="card-tag">纸本 · 见闻</span>
+            <h3>见闻录小书</h3>
+            <p>收录工坊访料途中的观察笔记，附九枚可撕便签，写完了可以重新装订继续用。</p>
+            <div class="card-foot">
+              <button class="like-btn" data-likes="87">赞 87</button>
+              <button class="fav-btn" aria-label="收藏见闻录小书" aria-pressed="false">☆</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="daily">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=800&q=70" alt="竹木茶则与杯垫的日常器物组合" loading="lazy" width="800" height="550"></div>
+          <div class="card-body">
+            <span class="card-tag">日用 · 恭</span>
+            <h3>竹影茶则三件</h3>
+            <p>茶则、茶拨、杯垫一组，竹料阴干两年再打磨，边角做了圆润收口，长期使用不挂手。</p>
+            <div class="card-foot">
+              <button class="like-btn" data-likes="143">赞 143</button>
+              <button class="fav-btn" aria-label="收藏竹影茶则三件" aria-pressed="false">☆</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="daily">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=800&q=70" alt="素色棉麻桌旗与陶器的搭配场景" loading="lazy" width="800" height="550"></div>
+          <div class="card-body">
+            <span class="card-tag">日用 · 温</span>
+            <h3>素色棉麻桌旗</h3>
+            <p>未经漂白的本白棉麻，水洗后略带褶皱，铺在木桌上与粗陶器皿的质感更接近。</p>
+            <div class="card-foot">
+              <button class="like-btn" data-likes="61">赞 61</button>
+              <button class="fav-btn" aria-label="收藏素色棉麻桌旗" aria-pressed="false">☆</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="gift">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=70" alt="九思主题礼盒内的茶器与纸本组合" loading="lazy" width="800" height="550"></div>
+          <div class="card-body">
+            <span class="card-tag">礼盒 · 九思</span>
+            <h3>九思入门礼盒</h3>
+            <p>盖碗、品杯两只、见闻录小书一册，附手写说明卡，适合作为乔迁或师友往来的心意。</p>
+            <div class="card-foot">
+              <button class="like-btn" data-likes="178">赞 178</button>
+              <button class="fav-btn" aria-label="收藏九思入门礼盒" aria-pressed="false">☆</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="gift">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=70" alt="东奔西顾冬季限定礼盒包装细节" loading="lazy" width="800" height="550"></div>
+          <div class="card-body">
+            <span class="card-tag">礼盒 · 冬藏</span>
+            <h3>冬藏限定礼盒</h3>
+            <p>每年冬季做一批，含茶器与暖色织物，包装可拆成收纳盒重复使用，不做一次性浪费。</p>
+            <div class="card-foot">
+              <button class="like-btn" data-likes="132">赞 132</button>
+              <button class="fav-btn" aria-label="收藏冬藏限定礼盒" aria-pressed="false">☆</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="story" class="reveal" aria-labelledby="story-title">
+    <div class="container split">
+      <div>
+        <span class="tag" style="display:inline-block;font-size:.72rem;letter-spacing:.3em;color:var(--accent);border-left:3px solid var(--accent);padding-left:.7rem;margin-bottom:.6rem;">故事</span>
+        <h2 id="story-title">东奔西顾：一个把“思”做进器物的小工坊</h2>
+        <p>东奔，是往产地去。为了找合适的陶土和竹料，工坊的两个人一年里有三分之一的时间在路上，看窑、试泥、和老师傅聊半天。西顾，是回来之后回头看：这批器物的手感是否舒服，颜色是否太跳，包装是否多余。</p>
+        <p>“君子有九思”给了这套方法一个名字。九思不是九条规矩，而是九个检查的视角——一件器物从设计到出库，我们至少用九个问题问自己一遍。问不完的，就先不做。</p>
+        <blockquote class="quote">“器物不必急着被喜欢，先要经得起每天被拿起放下。”</blockquote>
+        <ul class="mini-list">
+          <li>原料可追溯：陶土、竹料、棉麻均记录产地批次</li>
+          <li>小批量制作：每窑控制在可人工复检的数量内</li>
+          <li>可修复优先：提供缺口打磨与配件补寄服务</li>
+          <li>包装去塑：纸浆模塑内衬，外箱可重复使用</li>
+        </ul>
+      </div>
+      <figure class="split-figure">
+        <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=900&q=70" alt="东奔西顾工坊内老师傅手工修坯的场景" loading="lazy" width="900" height="720">
+      </figure>
+    </div>
+  </section>
+
+  <section id="journal" class="bg-alt reveal" aria-labelledby="journal-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">见闻录</span>
+        <h2 id="journal-title">工坊见闻与九思笔记</h2>
+        <p class="lead">记录东奔西顾路上的观察、窑口的变化、以及关于九思的零散想法。内容定期更新，作为器物之外的另一种留存。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-main">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=1000&q=70" alt="陶艺工坊内排列整齐的待烧坯体" loading="lazy" width="1000" height="563">
+          <div class="body">
+            <span class="card-tag">工坊日志 · 冬</span>
+            <h3 style="font-size:1.2rem;margin:.4rem 0 .5rem;">第十二窑：把釉色调低半度</h3>
+            <p style="color:var(--muted);margin:0 0 .8rem;">这一窑试了新配比的青灰釉，出窑后发现颜色比样片亮了一点。九思里“色思温”被重新拿出来讨论：亮不是问题，但在茶桌上过于抢眼，就与环境失和。于是把配方调低半度，下一窑再验。</p>
+            <button class="like-btn" data-likes="76">赞 76</button>
+          </div>
+        </article>
+        <div class="news-side">
+          <article class="news-item">
+            <time datetime="2026-11-18">2026 · 11 · 18</time>
+            <h3>访料记：竹料阴干的两年</h3>
+            <p>在产地问清了一道工序的等待时间，才明白“耐用”不是打磨出来的，是放出来的。</p>
+          </article>
+          <article class="news-item">
+            <time datetime="2026-10-30">2026 · 10 · 30</time>
+            <h3>一件器物的三道人工筛选</h3>
+            <p>从坯体、施釉到出库，每一道筛选都有明确的不合格项，记录在案以便回溯。</p>
+          </article>
+          <article class="news-item">
+            <time datetime="2026-10-09">2026 · 10 · 09</time>
+            <h3>关于“疑思问”的一次内部讨论</h3>
+            <p>把顾客问得最多的问题整理成九问九答，放进说明卡里，减少猜测。</p>
+          </article>
+          <article class="news-item">
+            <time datetime="2026-09-21">2026 · 09 · 21</time>
+            <h3>木托的收口，为什么改了三次</h3>
+            <p>第一次太利，第二次太圆，第三次才找到手指拿起时不滑、放下时不响的角度。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="reveal" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">问答</span>
+        <h2 id="faq-title">关于君子有九思 东奔西顾的常见问题</h2>
+        <p class="lead">整理了访客与使用者最常提出的问题。点击展开查看，若仍有疑问，可在页面底部留言入口提交。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">“君子有九思”与品牌是什么关系？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>九思是我们做器物的检查方法，也是内容与纸本的主题来源。九个视角对应九类问题，贯穿设计、制作与售后。东奔西顾则是实际行动的描述：出门找料与回来复盘。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">手作器物的细微差别算瑕疵吗？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>釉色深浅、坯体厚度的轻微差异属于手作特征，不作为瑕疵处理。影响使用的开裂、渗漏、明显变形，提供退换或修复方案。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">茶器可以放进洗碗机吗？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>不建议。粗陶与青灰釉器皿更适合手洗后自然阴干，避免温差骤变。长期使用后可用温水加少量小苏打浸泡去茶渍。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">礼盒可以定制说明卡内容吗？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。九思入门礼盒与冬藏限定礼盒支持在手写说明卡上定制简短寄语，需在下单时备注，制作周期会相应增加两到三个工作日。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">线下空间可以只看不买吗？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>当然可以。三座城市的线下空间设有试用台，欢迎带着自己的茶来试器。每周有固定的开放时段，建议到访前先通过页面底部联系方式确认。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact" aria-labelledby="cta-title">
+    <div class="container">
+      <h2 id="cta-title">与东奔西顾保持联系</h2>
+      <p>订阅九思笔记，每两周一封，只写器物进展、访料记录与线下活动。不频繁打扰，也不做无关推送。</p>
+      <div class="cta-actions">
+        <button class="btn btn-primary" id="copyBtn">复制页面链接</button>
+        <button class="btn btn-ghost" id="shareBtn">分享给朋友</button>
+        <a class="btn btn-ghost" href="#objects">回到器物系列</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>君子有九思 东奔西顾</h3>
+        <p>东方生活器物品牌。以九思为方法，做可日常使用的茶器、纸本与杂物，在奔波与回望之间安放一件静物。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#nine">九思释义</a></li>
+          <li><a href="#objects">器物系列</a></li>
+          <li><a href="#story">东奔西顾</a></li>
+          <li><a href="#journal">见闻录</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务</h3>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#faq">养护与修复</a></li>
+          <li><a href="#contact">礼盒定制</a></li>
+          <li><a href="#contact">线下到访</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li>工坊：周一至周五 10:00–18:00</li>
+          <li>邮箱：studio@jiudongxigu.example</li>
+          <li>线下空间：三城开放，预约到访</li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>君子有九思 东奔西顾 · 东方生活器物</span>
+      <span>本页内容与器物信息以工坊实际说明为准</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '收起' : '菜单';
+  });
+  links.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent = '菜单';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#objectGrid .card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      cards.forEach(function(card){
+        var show = (f === 'all' || card.getAttribute('data-cat') === f);
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-likes'), 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      var n = liked ? base + 1 : base;
+      btn.textContent = (liked ? '已赞 ' : '赞 ') + n;
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.textContent = on ? '★' : '☆';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      showToast(on ? '已加入收藏夹' : '已从收藏夹移除');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        other.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制，可分享给朋友'); })
+      .catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      var t = document.createElement('textarea');
+      t.value = url; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); showToast('链接已复制，可分享给朋友'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(t);
+    }
+  });
+
+  /* 分享 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var data = {
+      title: '君子有九思 东奔西顾',
+      text: '把九思做进器物，在奔波与回望之间安放一件静物。',
+      url: window.location.href
+    };
+    if(navigator.share){
+      navigator.share(data).catch(function(){});
+    } else {
+      showToast('可复制页面链接后分享给朋友');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 滚动显现 */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Brand",
+  "name": "君子有九思 东奔西顾",
+  "alternateName": "东奔西顾",
+  "description": "以九思为方法的东方生活器物品牌，制作茶器、纸本与日用杂物。",
+  "slogan": "把九思做进器物",
+  "foundingDate": "2019",
+  "areaServed": "CN",
+  "knowsAbout": ["东方生活器物", "手作茶器", "九思纸本", "日用杂物"],
+  "url": "https://jiudongxigu.example/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "君子有九思 东奔西顾",
+  "url": "https://jiudongxigu.example/",
+  "inLanguage": "zh-CN",
+  "description": "君子有九思 东奔西顾品牌官网，介绍九思释义、器物系列、工坊见闻与常见问答。"
+}
+</script>
+
+</body>
+</html>
